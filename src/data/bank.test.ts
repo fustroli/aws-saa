@@ -1,40 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { DOMAINS, type Question } from '../types'
+import { DOMAINS } from '../types'
 import { BANK_FILES, QUESTIONS } from './questions'
+import {
+  CHOOSE,
+  COUNT_WORD,
+  DUPLICATE_SIMILARITY,
+  KEY_LENGTH_RATIO,
+  KEY_LONGEST_RATE,
+  OPTION_COUNT,
+  jaccard,
+  keyLength,
+  letters,
+  longestDistractor,
+  signature,
+} from './checks'
 
 const FILE_NAME = /^(secure|resilient|performant|cost)-(\d\.\d)\.json$/
-const CHOOSE = /\(Choose (TWO|THREE)\.\)/
-const COUNT_WORD: Record<number, string> = { 2: 'TWO', 3: 'THREE' }
-// Real exam shape: single answer has 4 options; Choose TWO has 5; Choose THREE has 6.
-const OPTION_COUNT: Record<number, number> = { 1: 4, 2: 5, 3: 6 }
-const letters = (n: number) => 'abcdefghij'.slice(0, n).split('')
-
-// Length tells: a key much longer than every distractor gives the answer away.
-const KEY_LENGTH_RATIO = 1.3
-// Chance that the key is the longest of 4 options is 25%; allow some slack.
-const KEY_LONGEST_RATE = 0.4
-// Jaccard similarity of stem + key words above which two questions test the same scenario.
-// Measured on the bank: true duplicates scored 0.48-0.75, the next-closest distinct pair 0.39.
-const DUPLICATE_SIMILARITY = 0.45
-
-const STOP_WORDS = new Set(
-  'a an the and or of to in for on with by is are that this it be as at from which will solution company requirements meet must needs wants'.split(' '),
-)
-const words = (s: string) =>
-  new Set(
-    s
-      .toLowerCase()
-      .replace(/[^a-z0-9 ]/g, ' ')
-      .split(/\s+/)
-      .filter((w) => w.length > 2 && !STOP_WORDS.has(w)),
-  )
-const jaccard = (a: Set<string>, b: Set<string>) => {
-  let shared = 0
-  for (const w of a) if (b.has(w)) shared++
-  return shared / (a.size + b.size - shared)
-}
-const keyLength = (q: Question) => q.options.find((o) => o.id === q.correct[0])!.text.length
-const longestDistractor = (q: Question) => Math.max(...q.options.filter((o) => o.id !== q.correct[0]).map((o) => o.text.length))
 
 describe('question bank', () => {
   it('has a valid file name for every bank file', () => {
@@ -49,7 +30,7 @@ describe('question bank', () => {
   })
 
   it('has no near-duplicate scenarios (stem + key)', () => {
-    const sigs = QUESTIONS.map((q) => words(q.text + ' ' + q.options.filter((o) => q.correct.includes(o.id)).map((o) => o.text).join(' ')))
+    const sigs = QUESTIONS.map(signature)
     const pairs: string[] = []
     for (let i = 0; i < QUESTIONS.length; i++)
       for (let j = i + 1; j < QUESTIONS.length; j++) {

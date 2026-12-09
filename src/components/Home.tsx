@@ -11,6 +11,9 @@ interface Props {
   synced: boolean
   syncPanel: ReactNode
   onStart: (mode: Mode) => void
+  examsAvailable: boolean
+  examInProgress: boolean
+  onExams: () => void
   onReset: () => void
 }
 
@@ -29,7 +32,7 @@ function Bar({ label, acc }: { label: string; acc: Accuracy }) {
   )
 }
 
-export function Home({ questions, progress, synced, syncPanel, onStart, onReset }: Props) {
+export function Home({ questions, progress, synced, syncPanel, onStart, examsAvailable, examInProgress, onExams, onReset }: Props) {
   const stats = computeStats(questions, progress.attempts)
   const reviewCount = reviewPool(questions, progress.attempts, progress.bookmarks, 'both').length
   const overallPct = percent(stats.overall)
@@ -78,6 +81,17 @@ export function Home({ questions, progress, synced, syncPanel, onStart, onReset 
             {reviewCount === 0
               ? 'Unlocks after a wrong answer or a bookmark.'
               : `Revisit ${reviewCount} missed or bookmarked question${reviewCount === 1 ? '' : 's'}.`}
+          </span>
+        </button>
+        <button className="mode-card wide" onClick={onExams} disabled={!examsAvailable}>
+          <span className="mode-icon" aria-hidden>
+            ⏱
+          </span>
+          <span className="mode-title">Practice exams</span>
+          <span className="mode-desc">
+            {examInProgress
+              ? 'Exam in progress — resume where you left off.'
+              : 'Full 65-question exams with an optional 130-minute timer.'}
           </span>
         </button>
       </section>

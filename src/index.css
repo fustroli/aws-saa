@@ -787,3 +787,92 @@ button.small {
   background: var(--card);
   color: var(--text);
 }
+
+/* ---------- Practice exams ---------- */
+.mode-card.wide {
+  grid-column: 1 / -1;
+}
+
+.exam-clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.exam-clock.low {
+  color: var(--bad);
+}
+
+.exam-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.exam-nav-btn {
+  padding: 6px 0;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-nav-btn.answered {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.exam-nav-btn.flagged {
+  border-color: var(--mid);
+  box-shadow: inset 0 -3px 0 var(--mid);
+}
+
+.exam-nav-btn.current {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.legend {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  vertical-align: -1px;
+  margin-left: 8px;
+}
+
+.legend.answered {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.legend.flagged {
+  border-color: var(--mid);
+  box-shadow: inset 0 -3px 0 var(--mid);
+}
+
+.exam-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.exam-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.exam-item:last-child {
+  border-bottom: none;
+}
+
+.exam-review {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+}
