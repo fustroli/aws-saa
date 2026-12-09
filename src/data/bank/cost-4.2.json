@@ -358,7 +358,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "For short, event-driven, intermittent work, Lambda is usually the cheapest compute because it scales to zero and bills per millisecond. An always-on Fargate task or EC2 instance pays for idle time. Check the Lambda fit first: under 15 minutes and up to 10 GB of memory."
+    "explanation": "For short, event-driven, intermittent work, Lambda is usually the cheapest compute because it scales to zero and bills per millisecond. An always-on Fargate task or EC2 instance pays for idle time. Check the Lambda fit first: under 30 minutes and up to 10 GB of memory."
   },
   {
     "id": "cost-4.2-11",
@@ -374,7 +374,7 @@
       {
         "id": "a",
         "text": "Package the job as an AWS Lambda container image. Use an Amazon EventBridge schedule to invoke the function each night.",
-        "note": "Lambda runs container images without servers, but a single invocation can run for at most 15 minutes. A 2-hour job cannot run as one Lambda function."
+        "note": "Lambda runs container images without servers, but a single on-demand invocation can run for at most 30 minutes. A 2-hour job cannot run as one Lambda function."
       },
       {
         "id": "b",
@@ -395,7 +395,7 @@
     "correct": [
       "c"
     ],
-    "explanation": "A long, restartable container job with no server management points to Fargate, and its tolerance for interruption points to Fargate Spot. Lambda fails on the 15-minute limit, and EC2 with Reserved Instances fails both the no-servers requirement and the cost. Options c and d differ only in the capacity provider."
+    "explanation": "A long, restartable container job with no server management points to Fargate, and its tolerance for interruption points to Fargate Spot. Lambda fails on the 30-minute limit, and EC2 with Reserved Instances fails both the no-servers requirement and the cost. Options c and d differ only in the capacity provider."
   },
   {
     "id": "cost-4.2-12",

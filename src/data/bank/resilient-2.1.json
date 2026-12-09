@@ -398,7 +398,7 @@
       {
         "id": "a",
         "text": "Write a Lambda function that lists the objects in the bucket and asynchronously invokes the thumbnail function for each object.",
-        "note": "Listing 5 million objects and tracking results may exceed the 15-minute Lambda timeout, and the failure tracking and 5% stop condition must be written by hand."
+        "note": "Listing 5 million objects and tracking results may exceed the 30-minute Lambda timeout, and the failure tracking and 5% stop condition must be written by hand."
       },
       {
         "id": "b",
@@ -1538,12 +1538,12 @@
       {
         "id": "a",
         "text": "Create an EventBridge Scheduler schedule with a retry policy that runs the image as an Amazon ECS task on AWS Fargate at 01:00.",
-        "note": "ECS tasks on Fargate have no 15-minute limit and need no servers. EventBridge Scheduler can run ECS tasks directly and retries the target if the call fails."
+        "note": "ECS tasks on Fargate have no Lambda timeout limit and need no servers. EventBridge Scheduler can run ECS tasks directly and retries the target if the call fails."
       },
       {
         "id": "b",
         "text": "Increase the timeout of the Lambda function to 60 minutes and keep the existing schedule.",
-        "note": "The maximum Lambda timeout is 15 minutes, so a 45-minute job cannot complete in one invocation."
+        "note": "The maximum timeout of an on-demand Lambda function is 30 minutes, so a 45-minute job cannot complete in one invocation."
       },
       {
         "id": "c",
@@ -1559,7 +1559,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "When a task exceeds Lambda's 15-minute maximum, run it as a container on Fargate, triggered by EventBridge Scheduler or Step Functions. Remember: Lambda for short event-driven work; Fargate tasks for long jobs without servers."
+    "explanation": "When a task exceeds Lambda's 30-minute maximum, run it as a container on Fargate, triggered by EventBridge Scheduler or Step Functions. Remember: Lambda for short event-driven work; Fargate tasks for long jobs without servers."
   },
   {
     "id": "resilient-2.1-44",
@@ -1661,7 +1661,7 @@
       {
         "id": "d",
         "text": "Invoke a Lambda function that waits in a loop until the underwriter's decision is written to a database, and then returns the decision to the workflow.",
-        "note": "Lambda functions run for at most 15 minutes and are billed while they wait, so a function cannot wait up to 5 days for a decision."
+        "note": "Lambda functions run for at most 30 minutes and are billed while they wait, so a function cannot wait up to 5 days for a decision."
       }
     ],
     "correct": [

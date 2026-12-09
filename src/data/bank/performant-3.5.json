@@ -527,7 +527,7 @@
       {
         "id": "a",
         "text": "Invoke an AWS Lambda function on a nightly Amazon EventBridge schedule to read the new files, perform the join, and write Parquet to Amazon S3.",
-        "note": "Lambda is serverless, but a function can run for at most 15 minutes. A 2-hour transformation cannot run in a single Lambda invocation."
+        "note": "Lambda is serverless, but a function can run for at most 30 minutes. A 2-hour transformation cannot run in a single Lambda invocation."
       },
       {
         "id": "b",
@@ -548,7 +548,7 @@
     "correct": [
       "c"
     ],
-    "explanation": "Glue ETL jobs are serverless Spark, and job bookmarks provide built-in incremental processing of new S3 data. Remember the split: crawlers catalog, ETL jobs transform, and Lambda cannot run past 15 minutes."
+    "explanation": "Glue ETL jobs are serverless Spark, and job bookmarks provide built-in incremental processing of new S3 data. Remember the split: crawlers catalog, ETL jobs transform, and Lambda cannot run past 30 minutes."
   },
   {
     "id": "performant-3.5-16",

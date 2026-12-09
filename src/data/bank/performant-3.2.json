@@ -287,7 +287,7 @@
       {
         "id": "a",
         "text": "Invoke an AWS Lambda function for each alignment job, and use an Amazon SQS queue to trigger the merge job when all messages are processed.",
-        "note": "Lambda functions time out after 15 minutes, so they cannot run alignment jobs that take 1–3 hours."
+        "note": "Lambda functions time out after at most 30 minutes, so they cannot run alignment jobs that take 1–3 hours."
       },
       {
         "id": "b",
@@ -308,7 +308,7 @@
     "correct": [
       "c"
     ],
-    "explanation": "AWS Batch is the managed choice for large numbers of containerised batch jobs: it provides queues, array jobs, job dependencies and compute environments that scale to zero. Lambda fails the 15-minute limit, and self-managed schedulers add operational overhead."
+    "explanation": "AWS Batch is the managed choice for large numbers of containerised batch jobs: it provides queues, array jobs, job dependencies and compute environments that scale to zero. Lambda fails the 30-minute limit, and self-managed schedulers add operational overhead."
   },
   {
     "id": "performant-3.2-10",
@@ -505,17 +505,17 @@
       "Amazon EventBridge",
       "Amazon S3"
     ],
-    "text": "A company receives large data files in an Amazon S3 bucket at irregular times, a few dozen times each day. Each file must be processed by a containerised application that needs 4 vCPUs and 16 GB of memory and runs for 30–50 minutes. Processing must start within a few minutes of each upload. The company does not want to manage servers or pay for idle compute between files.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+    "text": "A company receives large data files in an Amazon S3 bucket at irregular times, a few dozen times each day. Each file must be processed by a containerised application that needs 4 vCPUs and 16 GB of memory and runs for 45–90 minutes. Processing must start within a few minutes of each upload. The company does not want to manage servers or pay for idle compute between files.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
     "options": [
       {
         "id": "a",
         "text": "Configure an S3 event notification that invokes an AWS Lambda function packaged from the container image, with the maximum memory setting of 10,240 MB.",
-        "note": "Lambda can run container images, but its maximum memory is 10,240 MB and its maximum timeout is 15 minutes. The job needs 16 GB of memory and 30–50 minutes, so it cannot run on Lambda."
+        "note": "Lambda can run container images, but its maximum memory is 10,240 MB and its maximum timeout is 30 minutes. The job needs 16 GB of memory and 45–90 minutes, so it cannot run on Lambda."
       },
       {
         "id": "b",
         "text": "Enable Amazon EventBridge notifications on the bucket, and create an EventBridge rule that runs an Amazon ECS task on AWS Fargate for each new object.",
-        "note": "EventBridge can start an ECS task directly for each S3 upload. Fargate runs the container without servers, bills only while the task runs, and has no 15-minute limit."
+        "note": "EventBridge can start an ECS task directly for each S3 upload. Fargate runs the container without servers, bills only while the task runs, and has no Lambda timeout limit."
       },
       {
         "id": "c",
@@ -531,7 +531,7 @@
     "correct": [
       "b"
     ],
-    "explanation": "For event-driven container work that exceeds Lambda's 15-minute limit, start ECS tasks on Fargate from EventBridge. Fargate removes server management and charges only while tasks run. Lambda remains the choice when the work fits within 15 minutes."
+    "explanation": "For event-driven container work that exceeds Lambda's 30-minute limit or 10 GB of memory, start ECS tasks on Fargate from EventBridge. Fargate removes server management and charges only while tasks run. Lambda remains the choice when the work fits within 30 minutes and 10 GB."
   },
   {
     "id": "performant-3.2-16",
